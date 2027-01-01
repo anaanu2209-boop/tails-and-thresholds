@@ -2,6 +2,8 @@
 
 Can a Gaussian approximation change whether a small production batch is sent for review?
 
+**New here?** Open this clone in Codex and type **`setup`**. You’ll get an explanation in plain language, a technical research walkthrough, Docker checks and a guided experiment. For a terminal start run `python3 tools/setup.py` or follow the [step-by-step guide](SETUP.md).
+
 **004 · bayesian-inference · Exploratory pilot**
 
 Decision disagreement · Logistic regression · 21 count outcomes

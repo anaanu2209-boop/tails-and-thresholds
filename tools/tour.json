@@ -1,0 +1,41 @@
+{
+  "title": "Tail decisions",
+  "slug": "tails",
+  "compose": "anushka-004-tails",
+  "port": 8774,
+  "cases": [
+    {
+      "name": "Review at 70 percent",
+      "controls": {},
+      "expect": {
+        "current.reference": 0.67271259349,
+        "current.mf": 0.76841290147,
+        "current.full": 0.6555204034,
+        "current.mf_flip": 1,
+        "flips.mf": 0.37735360254
+      }
+    },
+    {
+      "name": "Raise the decision gate",
+      "controls": {
+        "gate": 80
+      },
+      "expect": {
+        "current.reference": 0.67271259349,
+        "current.mf": 0.76841290147,
+        "current.mf_flip": 0
+      }
+    },
+    {
+      "name": "Raise the defect rate limit",
+      "controls": {
+        "cut": 10
+      },
+      "expect": {
+        "current.reference": 0.3092255507,
+        "current.mf": 0.26516402946,
+        "current.mf_flip": 0
+      }
+    }
+  ]
+}

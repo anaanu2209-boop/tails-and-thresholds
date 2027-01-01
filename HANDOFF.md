@@ -20,3 +20,4 @@ Read the [research record](RESEARCH.md) for hypotheses, analysis limits, referen
 
 - 2026-12-31 · A supplied Bayesian research plan motivated this study. The fitted pilot is exploratory. Keep analytic results separate from finite optimization and simulation results.
 - 2026-12-31 · The owner requested independent project repositories grouped by topic. Preserved this study’s original ID, evidence and limitations. The project now runs on loopback port 8774.
+- 2026-12-31 · Added the Codex `setup` prompt and a guided Docker experiment. The helper checks local prerequisites, runs the analysis tests and compares 3 scenarios against the bundled pilot. The research assumptions and next study remain unchanged.
