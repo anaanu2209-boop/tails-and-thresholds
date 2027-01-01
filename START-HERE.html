@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="readme-sha256" content="af485d977daf19b63d3be66a2db6f8043cb163172e20631132da3cce16905038">
+<meta name="referrer" content="no-referrer">
+<title>Tail decisions · Reader’s guide</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:1.5rem}
+body{margin:0;color:#183c39;background:#fafaf6;font:17px/1.62 system-ui,sans-serif}
+.wrap{max-width:1210px;margin:auto;display:grid;grid-template-columns:248px minmax(0,1fr);gap:5%;padding:0 4%}
+aside{position:sticky;top:0;align-self:start;padding:38px 0 20px;max-height:100vh;overflow:auto}
+aside strong{display:block;font-size:18px;line-height:1.3;margin:8px 0 20px}
+.label, .back{color:#126758;font-size:12px;letter-spacing:.1em;font-weight:700;text-transform:uppercase}
+nav a{display:flex;gap:11px;text-decoration:none;padding:6px 0;font-size:14px;line-height:1.45}
+nav span{font-variant-numeric:tabular-nums;color:#56736c}
+a{color:#046858;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px;color:#123633}a:focus-visible{outline:3px solid #af641e;outline-offset:2px}
+main{padding:38px 0 80px;min-width:0;overflow-wrap:anywhere}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(44px,5.2vw,76px);margin:12px 0 24px}
+h1+p{font-size:1.18em;line-height:1.45}h2{font-size:clamp(32px,3vw,42px);margin:48px 0 20px;padding-top:30px;border-top:1px solid #bdcec6}
+h3{font-size:21px;line-height:1.35;margin:32px 0 12px}
+li{padding-left:4px;margin:8px 0}ul,ol{padding-left:1.4em}
+code{font:0.89em/1.5 ui-monospace,Consolas,monospace;background:#e5eee9;border-radius:4px;padding:1px 4px}
+pre{background:#113d39;color:#f3fff9;padding:18px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{background:transparent;padding:0;font-size:14px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:0.91em;background:#fff}
+thead{background:#dbece4}th,td{padding:11px 14px;border:1px solid #c9dbd2;text-align:left;vertical-align:top}
+th:first-child{width:34%}
+img{width:100%;height:auto;display:block;border:1px solid #bccfc6;border-radius:10px}
+figure{margin:22px 0}figcaption{margin-top:10px;font-size:14px;color:#4b665e}
+.back{display:inline-block;margin-top:24px}
+@media(max-width:860px){.wrap{display:flex;flex-direction:column}aside{position:static;max-height:none;overflow:visible;width:100%;padding:20px 0 0}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+nav a{font-size:13px;gap:6px}aside strong{margin-bottom:10px}main{padding-top:24px}
+th,td{padding:8px}body{font-size:16px}pre code{font-size:13px}pre{padding:14px}}
+@media print{aside,.back{display:none}.wrap{display:block;padding:0}main{padding:0}body{font-size:10pt;background:white;color:#14211f}
+h1{font-size:32pt}h2{font-size:20pt;margin-top:20px;padding-top:12px}h3{font-size:14pt}
+h1,h2,h3{break-after:avoid}pre,tr,figure,img{break-inside:avoid}pre{background:white;border:1px solid #bbb;color:black}pre code{font-size:9pt}}
+</style></head>
+<body id="top"><div class="wrap">
+<aside><div class="label">Contents</div><strong>Tail decisions</strong>
+<nav aria-label="Contents"><a href="#start-here"><span>01</span>Start here</a>
+<a href="#get-the-files"><span>02</span>Get the files</a>
+<a href="#install-docker"><span>03</span>Install Docker</a>
+<a href="#start-the-app"><span>04</span>Start the app</a>
+<a href="#follow-the-experiment"><span>05</span>Follow the experiment</a>
+<a href="#stop-and-restart"><span>06</span>Stop and restart</a>
+<a href="#use-another-port"><span>07</span>Use another port</a>
+<a href="#run-with-python-alone"><span>08</span>Run with Python alone</a>
+<a href="#troubleshooting"><span>09</span>Troubleshooting</a>
+<a href="#how-the-research-works"><span>10</span>How the research works</a>
+<a href="#what-would-change-the-conclusion"><span>11</span>What would change the conclusion?</a>
+<a href="#research-and-references"><span>12</span>Research and references</a>
+<a href="#optional-automated-checks"><span>13</span>Optional automated checks</a>
+<a href="#reproduce-the-analysis"><span>14</span>Reproduce the analysis</a>
+<a href="#pass-the-study-on"><span>15</span>Pass the study on</a></nav></aside>
+<main><div class="label">Manual setup &amp; research guide</div>
+<h1 id="tail-decisions">Tail decisions</h1>
+<p><strong>A line produces one defective item in a batch of twenty. Three ways of approximating uncertainty look reasonable on a graph. One sends the batch for review and the others let it pass. Which number caused the split?</strong></p>
+<p>The inspector cares about the chance that the underlying defect rate exceeds a limit. That is the area under a curve beyond a boundary. A small change in the curve near that boundary can change an action even when its center barely moves.</p>
+<p><strong>Try this first.</strong> Recreate a batch review decision and see why changing a probability threshold differs from changing the defect-rate limit.</p>
+<p><strong>004 · bayesian-inference · Exploratory pilot</strong></p>
+<p>Decision disagreement · Logistic regression · 21 count outcomes</p>
+<h2 id="start-here">Start here</h2>
+<p>Use a browser and a terminal to run every guided experiment. No AI account, Codex, editor or programming experience is required. This project includes the code, research notes and data needed for the examples. You can explore it without downloading the original research data or fitting models.</p>
+<table>
+<thead>
+<tr>
+<th>What you have</th>
+<th>Where to begin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A downloaded ZIP and no developer tools</td>
+<td><a href="#get-the-files">Get the files</a>, then <a href="#install-docker">install Docker</a></td>
+</tr>
+<tr>
+<td>Docker already running</td>
+<td><a href="#start-the-app">Start the app</a> from the folder containing <code>compose.yaml</code></td>
+</tr>
+<tr>
+<td>Python 3.12 but no Docker or no network</td>
+<td><a href="#run-with-python-alone">Run with Python alone</a></td>
+</tr>
+<tr>
+<td>The app already open</td>
+<td><a href="#follow-the-experiment">Follow the experiment</a></td>
+</tr>
+<tr>
+<td>Only the files and a browser</td>
+<td>Double-click <code>START-HERE.html</code> in the extracted folder to read this manual offline</td>
+</tr>
+<tr>
+<td>A previous attempt that failed</td>
+<td><a href="#troubleshooting">Troubleshooting</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Already set up?</strong> From this project's folder, use the following two commands. If you have another copy running, <a href="#use-another-port">choose a separate port</a> first.</p>
+<pre class="sh"><code>docker compose up --build -d --wait
+docker compose exec -T app python -m unittest -v</code></pre>
+<p>Open <strong><a href="http://127.0.0.1:8774/tails/poc">the experiment</a></strong> on this computer. The reference gives 67.27% and mean field gives 76.84%. Only mean field crosses the default 70% review gate. <a href="#stop-and-restart">Stop and restart</a> when finished.</p>
+<h2 id="get-the-files">Get the files</h2>
+<p>Choose <strong>one</strong> way to obtain the project. If you already have the folder, go straight to the folder check.</p>
+<ol type="1">
+<li><strong>Someone sent you a ZIP.</strong> Save it in a folder you can write to. On Windows right-click and select <strong>Extract All</strong>. On macOS double-click the ZIP in Finder. On Linux use your archive manager’s <strong>Extract</strong> action. Open the extracted folder. Keep the files together, including hidden files. You can skip Git and GitHub entirely. If the ZIP came from a colleague, use only a copy from a trusted sender.</li>
+<li><strong>You have private repository access.</strong> Sign in to the authorised account, visit <a href="https://github.com/anaanu2209-boop/tails-and-thresholds">tails-and-thresholds</a> and choose <strong>Code → Download ZIP</strong>. Extract it as above. GitHub may add <code>-main</code> to the folder name. See <a href="https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives">GitHub’s archive instructions</a>.</li>
+<li><strong>You use Git.</strong> In a terminal, choose the parent directory where the project should live and run the following. Use your existing Git credentials when prompted. A private repository requires access.</li>
+</ol>
+<pre class="sh"><code>git clone https://github.com/anaanu2209-boop/tails-and-thresholds.git</code></pre>
+<h3 id="find-the-right-folder">Find the right folder</h3>
+<p>The project root contains <strong><code>README.md</code>, <code>compose.yaml</code>, <code>Dockerfile</code>, <code>server.py</code>, <code>lab.py</code>, <code>public/</code> and <code>tools/</code></strong> together. If you only see another folder, open it. If you see several studies, enter this study’s own folder. Running commands from a parent directory is a common cause of setup errors.</p>
+<ul>
+<li><strong>Windows</strong> — open that folder in File Explorer, right-click empty space and choose <strong>Open in Terminal</strong>. Use PowerShell. You can also type <code>powershell</code> in Explorer’s address bar and press Enter.</li>
+<li><strong>macOS</strong> — open Terminal, type <code>cd </code> with a space, drag the extracted folder into the window and press Return.</li>
+<li><strong>Linux</strong> — right-click inside the extracted folder and select <strong>Open in Terminal</strong>, or open a terminal and change directory to that folder.</li>
+</ul>
+<p>To check your location on macOS or Linux, run</p>
+<pre class="sh"><code>pwd
+ls -a</code></pre>
+<p>In Windows PowerShell, run</p>
+<pre class="powershell"><code>Get-Location
+Get-ChildItem -Force</code></pre>
+<p>Look for the files above. If you need to change directories manually, use <code>cd "/actual/path/to/the/folder"</code> on macOS or Linux or <code>Set-Location -LiteralPath "C:\actual\path\to\the\folder"</code> in PowerShell. Replace the example path with yours and keep the quotes around spaces.</p>
+<h2 id="install-docker">Install Docker</h2>
+<p>Docker runs the project in a local Linux container with Python and its server dependencies. Compose reads the project’s configuration, builds that container and connects it to your browser. The first build needs internet access for the base image and packages. The study runs locally afterwards. External papers and optional data refreshes need network access. <strong>There is no separate Python, Node, R or database installation for the Docker walkthrough.</strong></p>
+<p>Choose the row for your computer. Use the linked installer’s current system requirements and restart the computer if the installer requests it.</p>
+<table>
+<thead>
+<tr>
+<th>Computer</th>
+<th>Installation and first start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://docs.docker.com/desktop/setup/install/mac-install/">macOS</a></td>
+<td>In <strong>About This Mac</strong>, check the chip. Download Docker Desktop for Apple silicon or Intel as appropriate. Open the disk image, drag Docker into Applications, launch Docker and complete the first-run prompts.</td>
+</tr>
+<tr>
+<td><a href="https://docs.docker.com/desktop/setup/install/windows-install/">Windows</a></td>
+<td>Download the installer for your system, run it and follow the prompts. If using the WSL 2 backend, complete any Windows or WSL prerequisites in the linked guide. Start Docker Desktop from the Start menu. Use Linux containers.</td>
+</tr>
+<tr>
+<td><a href="https://docs.docker.com/desktop/setup/install/linux/">Linux Desktop</a></td>
+<td>Follow the instructions for your distribution, install its package and launch Docker Desktop from the applications menu.</td>
+</tr>
+<tr>
+<td><a href="https://docs.docker.com/engine/install/">Linux Engine</a></td>
+<td>If you use the system engine instead, follow your distribution’s instructions for Docker Engine and the <a href="https://docs.docker.com/compose/install/linux/">Compose plugin</a>. Start the local service if necessary. On systemd installations the administration command is <code>sudo systemctl start docker</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Wait until the local engine is running. Reopen the terminal in the project directory after installation. Enter <strong>one line at a time</strong>. Do not copy the surrounding Markdown or any output.</p>
+<pre class="sh"><code>docker --version
+docker compose version
+docker context show
+docker info --format &quot;{{.OSType}}&quot;
+docker compose config --services</code></pre>
+<p>The first two commands should print versions. The context should point to your local Docker installation. The last two commands should print <code>linux</code> and <code>app</code> respectively. A version alone does not prove the engine is running. If a command fails, <a href="#troubleshooting">fix it here</a> before continuing.</p>
+<h2 id="start-the-app">Start the app</h2>
+<p>Use the following steps if you did not already use the quick start. Keep the same project folder open for later commands.</p>
+<ol type="1">
+<li>Check the <a href="compose.yaml">configured service</a> with <code>docker compose config</code>. Look for the project name <code>anushka-004-tails</code>, host address <code>127.0.0.1</code>, published port <code>8774</code> and container port <code>8000</code>. If a previous copy uses that name or port, follow <a href="#use-another-port">Use another port</a>.</li>
+<li>Build the image and start the service. The <a href="https://docs.docker.com/reference/cli/docker/compose/up/">Compose command</a> builds the image, runs it in the background and waits for the health check. Keep Docker running.</li>
+</ol>
+<pre class="sh"><code>docker compose up --build -d --wait</code></pre>
+<ol start="3" type="1">
+<li>Check that the service is running, check its port and run its built-in tests.</li>
+</ol>
+<pre class="sh"><code>docker compose ps
+docker compose port app 8000
+docker compose exec -T app python -m unittest -v</code></pre>
+<p>Look for <strong>healthy</strong>, <strong><code>127.0.0.1:8774</code></strong> and a final <strong><code>OK</code></strong> in that order. These tests run inside the container. The host tests below also check documentation and onboarding.</p>
+<ol start="4" type="1">
+<li>Open <a href="http://127.0.0.1:8774/health">the health check</a>. It should return <code>{"ok":true}</code>, possibly with whitespace added by your browser. Then open the <a href="http://127.0.0.1:8774/api/tails">default results as JSON</a>. Look for <code>"project"</code> with value <code>"tails"</code> and the <code>parameters</code> and <code>rows</code> fields.</li>
+<li>Open <a href="http://127.0.0.1:8774/tails/poc"><span>http://127.0.0.1:8774/tails/poc</span></a> in a browser on this same computer. Use <strong>http</strong> and the published port. The local address does not open a copy on another person’s computer. They need to start their own copy.</li>
+</ol>
+<h2 id="follow-the-experiment">Follow the experiment</h2>
+<p><img src="docs/experiment.png" alt="Tail decisions default experiment. The reference gives 67.27% and mean field gives 76.84%. Only mean field crosses the default 70% review gate." /></p>
+<p><strong>What to look for.</strong> The reference gives 67.27% and mean field gives 76.84%. Only mean field crosses the default 70% review gate. The display rounds some values. In the default JSON, follow <code>current.reference</code> to check the underlying value of about <strong>0.67271</strong>. Each dot means open the next field.</p>
+<p><strong>Key terms.</strong> A rate limit describes the process being inspected. A review gate describes the evidence needed to act. Mean field assumes independent coefficients. Full rank allows them to vary together. The numerical calculation serves as the benchmark for this model.</p>
+<p>Each heading opens a reproducible configuration. Predict the change before following the next link. Values below describe the bundled pilot. If your results differ, record the commit and settings before drawing a conclusion.</p>
+<h3 id="1-review-at-70-percent">1. <a href="http://127.0.0.1:8774/tails/poc">Review at 70 percent</a></h3>
+<p>Keep <strong>1 / 20</strong>, a <strong>5%</strong> rate limit and <strong>70%</strong> review gate. Read the top row. The numerical reference puts 67.27% of probability above the limit. Ideal mean field gives 76.84% and ideal full rank gives 65.55%. Only mean field calls for review. Switch to <strong>Exceedance vs count</strong> and inspect count one.</p>
+<h3 id="2-raise-the-decision-gate">2. <a href="http://127.0.0.1:8774/tails/poc?gate=80">Raise the decision gate</a></h3>
+<p>Change <strong>Review if ≥</strong> to <strong>80%</strong>. None of the three rules calls for review at this count. Their posterior probabilities did not move. Which engineering choice changed?</p>
+<h3 id="3-raise-the-defect-rate-limit">3. <a href="http://127.0.0.1:8774/tails/poc?cut=10">Raise the defect rate limit</a></h3>
+<p>Reset, then set <strong>Rate limit</strong> to <strong>10%</strong>. The reference probability drops to 30.92%. You have changed the event whose probability is being measured. Compare this with moving the gate in the preceding step.</p>
+<h3 id="save-and-compare-runs">Save and compare runs</h3>
+<p>Use <strong>View</strong> to change the chart and the slider to inspect one position at a time. <strong>Download results</strong> saves JSON with parameters. <strong>Export rows · CSV</strong> saves the tabular observations for that run. Save the two results separately. Copy the experiment URL to preserve the analysis settings, then choose <strong>Reset</strong>. Local links work on a machine running this project at the specified port.</p>
+<p><strong>Save your work.</strong> Open the CSV in a spreadsheet to compare rows. Open the JSON in a text editor to see the settings and detailed results together. Keep separate files for the default and changed runs. Record the date, folder or Git revision, selected controls, result with units, and why you think it changed. The URL records analysis settings. Include any chart or slider position separately. Local downloads remain on disk when you stop the service.</p>
+<p>On a reading page, <strong>Print / save PDF</strong> opens the browser’s print dialogue. Choose a PDF destination to save the section.</p>
+<h3 id="explore-the-rest-of-the-study">Explore the rest of the study</h3>
+<p><a href="http://127.0.0.1:8774/tails/idea">Idea</a> explains the decision. <a href="http://127.0.0.1:8774/tails/poc">Experiment</a> runs the comparisons. <a href="http://127.0.0.1:8774/tails/thesis">Thesis proposal</a> describes a falsifiable study. <a href="http://127.0.0.1:8774/tails/references">References</a> links to the research. <a href="http://127.0.0.1:8774/tails/knowledge">Knowledge</a> traces the methods. <a href="http://127.0.0.1:8774/tails/future">Future work</a> lists what remains uncertain. The <a href="http://127.0.0.1:8774/map">map</a> connects all six pages.</p>
+<h2 id="stop-and-restart">Stop and restart</h2>
+<p>For the default Docker instance, use the same folder as before. To pause and return later without rebuilding, run <code>docker compose stop</code>. When ready, start Docker again, run <code>docker compose start</code> and check <code>docker compose ps</code>. Wait for <strong>healthy</strong> before <a href="http://127.0.0.1:8774/tails/poc">reopening the experiment</a>.</p>
+<p>To remove this instance’s containers and its Compose network, use</p>
+<pre class="sh"><code>docker compose down</code></pre>
+<p><a href="https://docs.docker.com/reference/cli/docker/compose/down/">Compose down</a> leaves the source files and browser downloads intact. Closing a browser tab alone leaves the container running. After shutdown or after changing application code, return to <a href="#start-the-app">Start the app</a>. Use the matching commands below if you chose the alternate port or Python-only route.</p>
+<h2 id="use-another-port">Use another port</h2>
+<p>If the port is busy or you are running <strong>two copies</strong> of this study, choose a different port <strong>and</strong> a separate Compose project name. This example uses <code>18774</code>. You can use the helper below with <code>--port 18774</code> or do the following manually. Keep the original instance running.</p>
+<p><strong>macOS or Linux</strong></p>
+<pre class="sh"><code>STUDY_PORT=18774 docker compose -p anushka-004-tails-p18774 up --build -d --wait</code></pre>
+<p><strong>Windows PowerShell</strong></p>
+<pre class="powershell"><code>$env:STUDY_PORT = &quot;18774&quot;
+docker compose -p anushka-004-tails-p18774 up --build -d --wait
+Remove-Item Env:STUDY_PORT</code></pre>
+<p>The Windows commands assume no previous <code>STUDY_PORT</code> setting in that terminal. Use a fresh terminal if needed. On either platform, confirm the actual running port and test this copy.</p>
+<pre class="sh"><code>docker compose -p anushka-004-tails-p18774 port app 8000
+docker compose -p anushka-004-tails-p18774 exec -T app python -m unittest -v</code></pre>
+<p>Expect <code>127.0.0.1:18774</code>. Open <a href="http://127.0.0.1:18774/tails/poc">the alternate experiment</a>. Replace <code>8774</code> with <code>18774</code> in every other local link, including each comparison. Save the complete URL. Use the same <a href="https://docs.docker.com/reference/cli/docker/compose/">Compose project name</a> for logs and shutdown.</p>
+<pre class="sh"><code>docker compose -p anushka-004-tails-p18774 logs --tail 60 app
+docker compose -p anushka-004-tails-p18774 down</code></pre>
+<h2 id="run-with-python-alone">Run with Python alone</h2>
+<p>If Docker is unavailable, the bundled experiment also runs with <strong>Python 3.12</strong> and its standard library. This is an optional local preview for one reader. Skip it if Docker already serves this port. It uses the same research snapshot and API. It does not build or test the Docker image or repeat the offline analysis.</p>
+<p>If necessary install version 3.12 of <a href="https://www.python.org/downloads/">Python</a> and reopen your terminal. Run the following in the project folder. Check the version first. The tests should end in <code>OK</code>. The last line starts a foreground server and may remain silent until you visit a page.</p>
+<p><strong>macOS or Linux</strong></p>
+<pre class="sh"><code>python3 --version
+python3 -B -m unittest -v
+python3 -B -c &quot;from wsgiref.simple_server import make_server; from server import app; make_server(&#39;127.0.0.1&#39;, 8774, app).serve_forever()&quot;</code></pre>
+<p><strong>Windows PowerShell</strong></p>
+<pre class="powershell"><code>py -3.12 --version
+py -3.12 -B -m unittest -v
+py -3.12 -B -c &quot;from wsgiref.simple_server import make_server; from server import app; make_server(&#39;127.0.0.1&#39;, 8774, app).serve_forever()&quot;</code></pre>
+<p>Leave the terminal open and visit <a href="http://127.0.0.1:8774/health">the health check</a> and <a href="http://127.0.0.1:8774/tails/poc">the same experiment</a>. Stop with <strong>Ctrl+C</strong> in that terminal. If the port is busy, replace <code>8774</code> in the last line and the links with <code>18774</code>. Leave <code>127.0.0.1</code> unchanged. Python’s <a href="https://docs.python.org/3.12/library/wsgiref.html">reference server</a> is for local use only. The Docker and helper shutdown commands do not control it.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What to check and do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker</code> is missing or <code>compose</code> is unknown</td>
+<td>Reopen the terminal after installation. Check both version commands. Install the current Compose plugin or Desktop if needed. Use <code>docker compose</code> with a space.</td>
+</tr>
+<tr>
+<td>Unknown <code>--wait</code> option</td>
+<td>Update the Compose plugin. To inspect a manual start, use <code>docker compose up --build -d</code>, then run <code>docker compose ps</code> until the service is healthy. The helper requires Compose with wait support.</td>
+</tr>
+<tr>
+<td>Cannot connect to the daemon</td>
+<td>Start Desktop or the Linux service, wait, then repeat <code>docker info</code>. Confirm that the active context points to the intended local engine.</td>
+</tr>
+<tr>
+<td>Permission denied on the Docker socket</td>
+<td>Check whether <code>docker info</code> works in a regular local terminal. On a managed device request the appropriate access from its administrator. The Python-only route may be available.</td>
+</tr>
+<tr>
+<td>Configuration file missing, <code>server</code> missing or no service named <code>app</code></td>
+<td>Check the folder. The terminal must see the extracted project's <code>compose.yaml</code> and <code>server.py</code>. Avoid running inside <code>tools/</code> or inside the ZIP.</td>
+</tr>
+<tr>
+<td>Address already in use or another checkout owns the service</td>
+<td>Use <a href="#use-another-port">the alternate port</a>. Do not stop a service owned by someone else.</td>
+</tr>
+<tr>
+<td>An image or package cannot be fetched</td>
+<td>The first build needs access to Docker’s registry and Python packages. Check the internet connection or your organisation’s proxy, then retry. Use the offline route if Python is already installed.</td>
+</tr>
+<tr>
+<td>Page will not load or the server is unhealthy</td>
+<td>Check <code>docker compose ps -a</code>, <code>docker compose port app 8000</code> and <code>docker compose logs --tail 60 app</code>. Verify the health URL in this browser. Use the actual published port. For a named alternate instance add its <code>-p</code> option.</td>
+</tr>
+<tr>
+<td>Blank page or unexpected result</td>
+<td>Enable JavaScript, reload, open the exact experiment link and press <strong>Reset</strong>. Confirm the JSON project name and settings. A rounding difference is normal. If checks still fail, keep the failing output and compare the revision with the sender.</td>
+</tr>
+</tbody>
+</table>
+<p>When requesting help, include your OS, route used, command, error, project version and first failing check. Review logs first and withhold credentials, private paths and research records.</p>
+<h2 id="how-the-research-works">How the research works</h2>
+<p>The app evaluates decision rules over stored probabilities and numerical fits. Moving the review gate changes an action without refitting a model.</p>
+<h3 id="distinguish-the-three-percentages">Distinguish the three percentages</h3>
+<p>The rate limit defines the event. The review gate specifies how much posterior probability justifies action. The true A rate weights hypothetical repetitions of the experiment. Vary that last control and watch the disagreement frequency change while the posterior at the observed count remains fixed.</p>
+<p>Two synthetic groups each have 20 observations. Group B stays at 10 events. With predictors −1 and +1 and independent normal priors of variance two on intercept and slope, the two log odds have independent normal priors of variance four. For group A, the log posterior up to a constant is kη − 20 log(1 + exp η) − η²/8. This permits a numerical reference using one-dimensional quadrature.</p>
+<h3 id="measure-the-cost-of-a-shortcut">Measure the cost of a shortcut</h3>
+<p>Mean field in intercept–slope coordinates forces the two log odds to share a variance. A full covariance can relax that restriction, though a Gaussian still lacks skewness. The ideal comparisons use numerical optimization. The fitted variational and No-U-Turn Sampler (NUTS) rows have their own finite-compute errors.</p>
+<p>For each possible A count, flag whether the two actions differ and weight the flag by its binomial mass. Under the defaults, the mean-field disagreement frequency is 37.74%, conditional on fixed B. This is a property of the constructed experiment. No real inspection costs or acceptable risk thresholds were established.</p>
+<h3 id="follow-a-setting-through-the-code">Follow a setting through the code</h3>
+<p>The controls in <a href="public/app.js">public/app.js</a> call <a href="server.py">server.py</a> with a limited set of parameters. <a href="lab.py">lab.py</a> validates the choices, computes the response and returns data for the dashboard. <code>bayes/oracle.py</code> constructs the reference and Gaussian optima. <code>bayes/fit.py</code> supplies saved PyMC comparisons. <code>tails</code> in <code>lab.py</code> compares each exceedance probability with <code>gate/100</code> and sums disagreement weights. Change VI seed to see fitted estimates move separately from the ideal rules.</p>
+<p>Read the <a href="data/README.md">data notes</a>, <a href="test_project.py">analysis tests</a> and <a href="#reproduce-the-analysis">replication instructions</a> before changing the study. For a small first contribution, make a test that predicts one of the comparisons above before adding a new scenario. Keep the shipped data intact and rerun the tests. Use a separate copy for any offline regeneration.</p>
+<h2 id="what-would-change-the-conclusion">What would change the conclusion?</h2>
+<p>For an MSc, design a rule that escalates uncertain cases to a more accurate calculation. Test it on held-out rates, batch sizes and priors. The proposed target is to halve reference disagreements while escalating no more than a quarter of cases. Missing either target is informative. A PhD could model unequal costs of false alarms and missed defects and test how reparameterization changes the need for escalation.</p>
+<h2 id="research-and-references">Research and references</h2>
+<ul>
+<li><strong>T1</strong> · Katsevich &amp; Rigollet · arXiv. <a href="https://arxiv.org/abs/2301.02168">On the Approximation Accuracy of Gaussian Variational Inference</a>. Gaussian approximation theory, not a guarantee for threshold decisions.</li>
+<li><strong>T2</strong> · Durante, Pozza &amp; Szabó · arXiv. <a href="https://arxiv.org/abs/2301.03038">Skewed Bernstein–von Mises theorem and skew-modal approximations</a>. Skew-aware alternative to benchmark.</li>
+<li><strong>T3</strong> · Yao et al. · ICML 2018. <a href="https://proceedings.mlr.press/v80/yao18a.html">Yes, but Did It Work? Evaluating Variational Inference</a>. Diagnostic alternatives to inspecting a stable loss alone.</li>
+</ul>
+<p>The <a href="RESEARCH.md">research record</a> documents assumptions, citations and limitations. The <a href="HANDOFF.md">handoff</a> records the decisions, remaining questions and next action. The <a href="data/README.md">data notes</a> explain provenance. Successful software tests reproduce the examples in this folder. They do not establish that the research hypothesis holds in new data.</p>
+<h2 id="optional-automated-checks">Optional automated checks</h2>
+<p>These shortcuts preserve the manual workflow. The helper uses a local Docker installation and Python 3.9 or newer. On Windows use <code>py -3</code> in place of <code>python3</code>. The helper checks service ownership and supports <code>--port 18774</code> on every command. Use the same port throughout a session.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check prerequisites</td>
+<td><code>python3 tools/setup.py --check</code></td>
+</tr>
+<tr>
+<td>Build, start, test and print the study links</td>
+<td><code>python3 tools/setup.py</code></td>
+</tr>
+<tr>
+<td>Verify a running Docker instance and all 3 guided comparisons</td>
+<td><code>python3 tools/setup.py --verify</code></td>
+</tr>
+<tr>
+<td>Stop this Docker instance</td>
+<td><code>python3 tools/setup.py --stop</code></td>
+</tr>
+<tr>
+<td>Test application logic and documentation without Docker</td>
+<td><code>python3 -B -m unittest -v</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="tools/tour.json">scenario file</a> gives each set of controls and the exact expected fields. Check the <a href="test_project.py">numerical tests</a> for additional cases. For an optional browser test, install Node 22 and Chrome, then run <code>npm install --ignore-scripts</code> followed by <code>npm test</code> against the default running instance.</p>
+<p>If you use Codex, open this folder and send <strong><code>setup</code></strong> as a message. The <a href="SETUP.md">guided setup</a> and <a href="AGENTS.md">agent instructions</a> remain available. These prompts are not shell commands.</p>
+<h2 id="reproduce-the-analysis">Reproduce the analysis</h2>
+<p>The main walkthrough uses the supplied data and results. For a new analysis, first make a separate copy and save the original data and outputs. Processing scripts may overwrite derived files. Record versions, input hashes, settings, seeds, observed differences and failures before adopting any new result.</p>
+<p>The original macOS arm64 run used Python 3.12, PyMC 5.24.0 and ArviZ 0.21.0. Use the pinned direct dependencies and record the resolved environment. Timing includes setup and may reflect overlapping work. Read the <a href="bayes/PROTOCOL.md">pilot protocol</a> before refitting.</p>
+<pre class="sh"><code>python3.12 -m venv .venv
+.venv/bin/python -m pip install -r bayes/requirements.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+.venv/bin/python bayes/oracle.py
+.venv/bin/python bayes/fit.py
+.venv/bin/python bayes/traces.py</code></pre>
+<p>The files in <code>bayes/raw/</code> preserve the draws and VI losses for this study. The display uses every fifth first-coordinate draw and 100-step loss averages. Diagnostics use full chains. Inspect optimizer sensitivity and numerical warnings on each new platform.</p>
+<h2 id="pass-the-study-on">Pass the study on</h2>
+<p>Keep the whole project together, including the hidden files and <code>docs/</code>. Share an authorised archive or repository revision. Keep private research inputs, local environments and credentials out of it. Provide the settings, result files and any open question. A link starting with 127.0.0.1 always points to the computer opening it. They should begin with this README or the included <code>START-HERE.html</code>.</p>
+<p>The <a href="server.py">server</a>, <a href="lab.py">analysis code</a> and <a href="public/app.js">browser client</a> run within this project. CI checks the standalone build. To update the offline guide after editing the README, install <a href="https://pandoc.org/installing.html">Pandoc 3.8 or later</a> and run <code>python3 tools/build_manual.py</code>, then rerun the tests. Review data rights, scientific claims, authorship and licensing before publication. This package grants no new rights to third-party material.</p>
+<a class="back" href="#top">Back to contents ↑</a></main></div></body></html>
